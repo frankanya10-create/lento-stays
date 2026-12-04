@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, "dist");
+const siteUrl = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://lento-stays.vercel.app")).replace(/\/+$/, "");
 const read = name => fs.readFileSync(path.join(root, name), "utf8").replace(/^\uFEFF/, "");
 const stays = JSON.parse(read("stays.json"));
 if (!Array.isArray(stays) || stays.length < 12) throw new Error("Expected at least twelve destination records.");
@@ -91,7 +92,7 @@ const pages = stays.map((stay, index) => {
   <meta property="og:title" content="${escape(stay.title)} — LENTO" />
   <meta property="og:description" content="${escape(stay.copy)}" />
   <meta property="og:image" content="${escape(stay.image)}" />
-  <link rel="canonical" href="https://lento-stays.nzeludonald.chatgpt.site/places/${escape(stay.slug)}/" />
+  <link rel="canonical" href="${siteUrl}/places/${escape(stay.slug)}/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
@@ -222,9 +223,9 @@ const pages = stays.map((stay, index) => {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lento-stays.nzeludonald.chatgpt.site/</loc></url>
-${stays.map(stay => `  <url><loc>https://lento-stays.nzeludonald.chatgpt.site/places/${escape(stay.slug)}/</loc></url>`).join("\n")}
+  <url><loc>${siteUrl}/</loc></url>
+${stays.map(stay => `  <url><loc>${siteUrl}/places/${escape(stay.slug)}/</loc></url>`).join("\n")}
 </urlset>`;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap, "utf8");
-fs.writeFileSync(path.join(dist, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://lento-stays.nzeludonald.chatgpt.site/sitemap.xml\n", "utf8");
+fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`, "utf8");
 console.log(`Built ${stays.length} standalone destination pages.`);
