@@ -10,6 +10,7 @@
 
 - Discover sixteen imagined stays across coast, forest, island, and highland landscapes.
 - Filter and search by place, landscape, and mood.
+- Use the three-step place matcher to pair a landscape and day rhythm with a field guide.
 - Open a dedicated field guide with its own story, photo gallery, gentle itinerary, and local notes.
 - Sketch a sample trip with dates and guest count, then keep or revisit a plan in this browser.
 - Save favorite places and switch between day and night themes.
@@ -30,7 +31,7 @@ npm run build
 python -m http.server 8000 --directory dist
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The build uses Node.js built-ins and has no third-party package dependencies.
+Open [http://localhost:8000](http://localhost:8000). The build uses esbuild to bundle GSAP, Framer Motion, React, and the site scripts for static hosting.
 
 ## Deploy on Vercel
 
@@ -49,7 +50,7 @@ The repository is configured for Vercel. Vercel runs `npm run build` and publish
 
 ## Stack
 
-Vanilla HTML, CSS, and JavaScript · Node.js build script · browser local storage · Vercel static hosting
+HTML and CSS with a React place-matcher island · GSAP and Framer Motion · esbuild static bundle · browser local storage · Vercel static hosting
 
 ---
 

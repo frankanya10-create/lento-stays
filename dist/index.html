@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f3efe6" />
-    <meta name="description" content="Sixteen imagined slow stays, each with its own destination guide, landscape photography, gentle itinerary, and sample trip planner." />
+    <meta name="description" content="Find an imagined slow stay that fits your mood, with a three-step place matcher, destination field guides, gentle itineraries, and a sample trip planner." />
     <meta property="og:title" content="LENTO — Stay, unhurried" />
     <meta property="og:description" content="A slower kind of elsewhere. Find a place that lets the day open up." />
     <meta property="og:type" content="website" />
@@ -14,7 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1440&amp;q=76" imagesrcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=720&amp;q=76 720w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1440&amp;q=76 1440w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1920&amp;q=76 1920w" imagesizes="100vw" fetchpriority="high" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="/site-data.js" defer></script>
@@ -43,6 +44,7 @@
 
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="#stays">The stays</a>
+        <a href="#find-your-rhythm">Find your pace</a>
         <a href="#field-notes">Field notes</a>
         <a href="#about">Our point of view</a>
       </nav>
@@ -66,12 +68,12 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__image-wrap">
-          <img class="hero__image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88" alt="A wide, quiet landscape under a changing sky" fetchpriority="high" />
+          <img class="hero__image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=76" srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=720&q=76 720w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=76 1440w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=76 1920w" sizes="100vw" alt="A wide, quiet landscape under a changing sky" fetchpriority="high" decoding="async" />
           <div class="hero__shade"></div>
         </div>
         <div class="hero__content">
           <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span> Small places. A little more time.</p>
-          <h1 id="hero-title">Somewhere,<br /><em>slower.</em></h1>
+          <h1 id="hero-title"><span class="hero__line"><span class="hero__line-inner">Somewhere,</span></span><span class="hero__line"><span class="hero__line-inner"><em>slower.</em></span></span></h1>
           <p class="hero__intro">A handpicked field guide to places with room to breathe, read, wander, and stay for one more cup of tea.</p>
           <a class="button button--light hero__cta" href="#trip-finder"><span>Find your stay</span><span class="button__seal" aria-hidden="true">＋</span></a>
         </div>
@@ -81,7 +83,12 @@
           <a class="hero__scroll" href="#about">Take the long way <span aria-hidden="true">＋</span></a>
           <span class="hero__count">01 <span>/</span> 16</span>
         </div>
-        <div class="hero__stamp" aria-hidden="true"><span>GO<br />GENTLY</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" /><circle cx="50" cy="50" r="40" /></svg></div>
+        <div class="hero__stamp" aria-hidden="true">
+          <div class="hero__stamp-disc">
+            <img class="hero__stamp-art" src="/assets/go-gently-seal.png" alt="" fetchpriority="low" decoding="async" />
+            <span class="hero__stamp-label">GO<br />GENTLY</span>
+          </div>
+        </div>
       </section>
 
       <section class="trip-finder" id="trip-finder" aria-labelledby="finder-title">
@@ -118,6 +125,48 @@
         <p class="finder-note" id="trip-feedback" aria-live="polite">A small collection of imagined stays. Take a look around.</p>
       </section>
 
+      <section class="slow-loop" id="slow-loop" aria-label="A few reminders from LENTO">
+        <div class="slow-loop__viewport">
+          <div class="slow-loop__track">
+            <div class="slow-loop__group">
+              <span>Go gently</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Follow the feeling</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Take the long way</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Keep the day open</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Follow the water</span><i class="slow-loop__dot" aria-hidden="true"></i>
+            </div>
+            <div class="slow-loop__group" aria-hidden="true">
+              <span>Go gently</span><i class="slow-loop__dot"></i>
+              <span>Follow the feeling</span><i class="slow-loop__dot"></i>
+              <span>Take the long way</span><i class="slow-loop__dot"></i>
+              <span>Keep the day open</span><i class="slow-loop__dot"></i>
+              <span>Follow the water</span><i class="slow-loop__dot"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="matchmaker section-pad" id="find-your-rhythm" aria-labelledby="matchmaker-title">
+        <div class="matchmaker__intro">
+          <div>
+            <h2 id="matchmaker-title">Choose the feeling.<br /><em>Find the place.</em></h2>
+            <p>Tell us what you have been longing for. We’ll look across coast, grove, highland, and open country, then pair the landscape with a gentle first-day rhythm.</p>
+          </div>
+          <div class="matchmaker__seal" aria-hidden="true">
+            <img class="matchmaker__seal-art" src="/assets/follow-feeling-compass.png" alt="" loading="lazy" decoding="async" />
+            <span>Follow<br />the feeling</span>
+          </div>
+        </div>
+        <div class="matchmaker__panel">
+          <div id="match-finder-root">
+            <div class="match-finder__fallback">
+              <p>Your small compass is ready.</p>
+              <a href="#stays">Browse all sixteen imagined stays <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="manifesto section-pad" id="about" aria-labelledby="manifesto-title">
         <div class="manifesto__aside reveal">
           <span class="section-index">A note from LENTO <span>01 / 03</span></span>
@@ -127,7 +176,7 @@
           <p class="eyebrow">For the unplanned hour</p>
           <h2 id="manifesto-title">The best part of going away is the <em>room it leaves.</em></h2>
           <div class="manifesto__bottom">
-            <p>Room for the path with no sign. The late breakfast. A book you brought for the journey and finally opened on day three.</p>
+            <p>Room for the path with no sign. The late breakfast. A book you brought for the journey and finally opened on day three. LENTO is an imagined collection of stays and first-day ideas: a way to choose the feeling before you choose the plan.</p>
             <a class="text-link" href="#stays"><span>Meet the collection</span><span class="text-link__mark" aria-hidden="true">＋</span></a>
           </div>
         </div>
@@ -135,7 +184,7 @@
 
       <section class="interlude" aria-label="A slower point of view">
         <div class="interlude__image-wrap">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85" alt="A distant ridgeline fading into a broad mountain sky" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=78" alt="A distant ridgeline fading into a broad mountain sky" loading="lazy" decoding="async" />
           <div class="interlude__veil"></div>
         </div>
         <div class="interlude__text reveal">
@@ -152,7 +201,7 @@
             <span class="eyebrow">Sixteen slower corners</span>
             <h2 id="stays-title">Places with <em>presence.</em></h2>
           </div>
-          <p class="section-head__copy">Sixteen imagined stays across coast, forest, island, and highland landscapes. Each place has its own illustrated guide, small itinerary, and sample plan.</p>
+          <p class="section-head__copy">Sixteen imagined stays across coast, forest, island, and highland landscapes. Each guide pairs a place to pause with a few local starting points and a sample day at your own pace. Begin with the view you miss; leave the rest open.</p>
         </div>
 
         <div class="stay-controls reveal">
@@ -170,12 +219,12 @@
         </div>
 
         <div class="stay-grid" id="stay-grid"><article class="stay-card stay-card--wide reveal" data-stay-id="tide-house" data-category="water" data-search="tide house costa vicentina · portugal costa vicentina portugal by water a house that listens to the atlantic. a little white house for long walks and salt in the air. open the windows and let the weather decide the afternoon." data-place="Costa Vicentina" data-rate="260">
-  <a class="stay-card__photo" href="/places/tide-house/" aria-label="Read the field guide to Tide House"><img src="https://images.unsplash.com/photo-1624825956606-53c73290a434?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Rugged cliffs and waves on a Portuguese Atlantic coast" loading="lazy"/><span class="stay-card__number">No. 01 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/tide-house/" aria-label="Read the field guide to Tide House"><img src="https://images.unsplash.com/photo-1624825956606-53c73290a434?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Rugged cliffs and waves on a Portuguese Atlantic coast" loading="lazy"/><span class="stay-card__number">No. 01 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="tide-house" aria-label="Save Tide House" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Costa Vicentina · Portugal</span><h3><a href="/places/tide-house/">Tide House</a></h3><p>A little white house for long walks and salt in the air. Open the windows and let the weather decide the afternoon.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €260 / night</span><a class="card-link" href="/places/tide-house/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="moss-room" data-category="offgrid" data-search="moss room vágar · faroe islands vágar faroe islands off-grid weather, wool, and nowhere else to be. a small timber hideaway for days that arrive with their own weather. let the cloud move through before you choose a path." data-place="Vágar" data-rate="310">
-  <a class="stay-card__photo" href="/places/moss-room/" aria-label="Read the field guide to Moss Room"><img src="https://images.unsplash.com/photo-1659645762167-ef3361f100e2?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Green-topped sea cliffs falling toward dark water" loading="lazy"/><span class="stay-card__number">No. 02 <span>—</span> Off-grid</span></a>
+  <a class="stay-card__photo" href="/places/moss-room/" aria-label="Read the field guide to Moss Room"><img src="https://images.unsplash.com/photo-1659645762167-ef3361f100e2?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Green-topped sea cliffs falling toward dark water" loading="lazy"/><span class="stay-card__number">No. 02 <span>—</span> Off-grid</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="moss-room" aria-label="Save Moss Room" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Vágar · Faroe Islands</span><h3><a href="/places/moss-room/">Moss Room</a></h3><p>A small timber hideaway for days that arrive with their own weather. Let the cloud move through before you choose a path.</p></div><div class="stay-card__meta"><span>Off-grid</span><span>Sample €310 / night</span><a class="card-link" href="/places/moss-room/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
@@ -185,67 +234,67 @@
   <div class="stay-card__details"><div><span class="stay-card__place">Alentejo · Portugal</span><h3><a href="/places/olive-sunday/">Olive Sunday</a></h3><p>Stone walls, a drowsy garden, breakfast that takes its time. The afternoon is best left open.</p></div><div class="stay-card__meta"><span>Into the green</span><span>Sample €220 / night</span><a class="card-link" href="/places/olive-sunday/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="stillroom" data-category="green" data-search="stillroom arashiyama · kyoto, japan arashiyama japan into the green morning mist. cedar. a little quiet. morning mist, cedar, and a small ritual of doing less. a quiet imagined stay where the bath is the destination." data-place="Arashiyama" data-rate="285">
-  <a class="stay-card__photo" href="/places/stillroom/" aria-label="Read the field guide to Stillroom"><img src="https://images.unsplash.com/photo-1686560663895-34def14ccfe8?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A narrow path passing through a dense bamboo grove" loading="lazy"/><span class="stay-card__number">No. 04 <span>—</span> Into the green</span></a>
+  <a class="stay-card__photo" href="/places/stillroom/" aria-label="Read the field guide to Stillroom"><img src="https://images.unsplash.com/photo-1686560663895-34def14ccfe8?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A narrow path passing through a dense bamboo grove" loading="lazy"/><span class="stay-card__number">No. 04 <span>—</span> Into the green</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="stillroom" aria-label="Save Stillroom" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Arashiyama · Kyoto, Japan</span><h3><a href="/places/stillroom/">Stillroom</a></h3><p>Morning mist, cedar, and a small ritual of doing less. A quiet imagined stay where the bath is the destination.</p></div><div class="stay-card__meta"><span>Into the green</span><span>Sample €285 / night</span><a class="card-link" href="/places/stillroom/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="blue-hour" data-category="highlands" data-search="blue hour são miguel · azores, portugal são miguel portugal highlands a green island at the edge of the atlantic. a hillside room for cloud breaks, volcanic shorelines, and the slow return from a long island drive." data-place="São Miguel" data-rate="275">
-  <a class="stay-card__photo" href="/places/blue-hour/" aria-label="Read the field guide to Blue Hour"><img src="https://images.unsplash.com/photo-1660923153828-4efe6f2cecf5?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Green volcanic cliffs meeting the blue Atlantic" loading="lazy"/><span class="stay-card__number">No. 05 <span>—</span> Highlands</span></a>
+  <a class="stay-card__photo" href="/places/blue-hour/" aria-label="Read the field guide to Blue Hour"><img src="https://images.unsplash.com/photo-1660923153828-4efe6f2cecf5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Green volcanic cliffs meeting the blue Atlantic" loading="lazy"/><span class="stay-card__number">No. 05 <span>—</span> Highlands</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="blue-hour" aria-label="Save Blue Hour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">São Miguel · Azores, Portugal</span><h3><a href="/places/blue-hour/">Blue Hour</a></h3><p>A hillside room for cloud breaks, volcanic shorelines, and the slow return from a long island drive.</p></div><div class="stay-card__meta"><span>Highlands</span><span>Sample €275 / night</span><a class="card-link" href="/places/blue-hour/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="heather-fold" data-category="highlands" data-search="heather fold isle of skye · scotland isle of skye united kingdom highlands a low roof beneath a very wide sky. a snug, imagined bothy for misty mornings, soft hills, and coming home before the weather turns." data-place="Isle of Skye" data-rate="295">
-  <a class="stay-card__photo" href="/places/heather-fold/" aria-label="Read the field guide to Heather Fold"><img src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A winding path through a broad green mountain landscape" loading="lazy"/><span class="stay-card__number">No. 06 <span>—</span> Highlands</span></a>
+  <a class="stay-card__photo" href="/places/heather-fold/" aria-label="Read the field guide to Heather Fold"><img src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A winding path through a broad green mountain landscape" loading="lazy"/><span class="stay-card__number">No. 06 <span>—</span> Highlands</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="heather-fold" aria-label="Save Heather Fold" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Isle of Skye · Scotland</span><h3><a href="/places/heather-fold/">Heather Fold</a></h3><p>A snug, imagined bothy for misty mornings, soft hills, and coming home before the weather turns.</p></div><div class="stay-card__meta"><span>Highlands</span><span>Sample €295 / night</span><a class="card-link" href="/places/heather-fold/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="long-light" data-category="water" data-search="long light lofoten · norway lofoten norway by water the sea, and the long way back. a quiet harbor cabin for slow mornings, clean salt air, and the kind of evening that seems to last." data-place="Lofoten" data-rate="340">
-  <a class="stay-card__photo" href="/places/long-light/" aria-label="Read the field guide to Long Light"><img src="https://images.unsplash.com/photo-1683797468338-5b6a0cf758f3?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A small boat beneath the foggy mountains of Lofoten" loading="lazy"/><span class="stay-card__number">No. 07 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/long-light/" aria-label="Read the field guide to Long Light"><img src="https://images.unsplash.com/photo-1683797468338-5b6a0cf758f3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A small boat beneath the foggy mountains of Lofoten" loading="lazy"/><span class="stay-card__number">No. 07 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="long-light" aria-label="Save Long Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Lofoten · Norway</span><h3><a href="/places/long-light/">Long Light</a></h3><p>A quiet harbor cabin for slow mornings, clean salt air, and the kind of evening that seems to last.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €340 / night</span><a class="card-link" href="/places/long-light/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="island-still" data-category="water" data-search="island still lake bled · slovenia lake bled slovenia by water a lake morning that asks for nothing. a small room above the water for early light, slow walks, and looking back at the island from shore." data-place="Lake Bled" data-rate="265">
-  <a class="stay-card__photo" href="/places/island-still/" aria-label="Read the field guide to Island Still"><img src="https://images.unsplash.com/photo-1639775739665-30a8cff5b004?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A tiny island church reflected in a calm alpine lake" loading="lazy"/><span class="stay-card__number">No. 08 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/island-still/" aria-label="Read the field guide to Island Still"><img src="https://images.unsplash.com/photo-1639775739665-30a8cff5b004?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A tiny island church reflected in a calm alpine lake" loading="lazy"/><span class="stay-card__number">No. 08 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="island-still" aria-label="Save Island Still" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Lake Bled · Slovenia</span><h3><a href="/places/island-still/">Island Still</a></h3><p>A small room above the water for early light, slow walks, and looking back at the island from shore.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €265 / night</span><a class="card-link" href="/places/island-still/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="blue-fig" data-category="water" data-search="blue fig naxos · greece naxos greece by water white walls, warm evenings, salt on your skin. a sunwashed courtyard stay for unhurried island days, a long swim, and the walk home at dusk." data-place="Naxos" data-rate="255">
-  <a class="stay-card__photo" href="/places/blue-fig/" aria-label="Read the field guide to Blue Fig"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="White buildings catching late light above vivid blue water" loading="lazy"/><span class="stay-card__number">No. 09 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/blue-fig/" aria-label="Read the field guide to Blue Fig"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="White buildings catching late light above vivid blue water" loading="lazy"/><span class="stay-card__number">No. 09 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="blue-fig" aria-label="Save Blue Fig" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Naxos · Greece</span><h3><a href="/places/blue-fig/">Blue Fig</a></h3><p>A sunwashed courtyard stay for unhurried island days, a long swim, and the walk home at dusk.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €255 / night</span><a class="card-link" href="/places/blue-fig/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="high-meadow" data-category="highlands" data-search="high meadow dolomites · italy dolomites italy highlands the mountains can wait while the coffee cools. an imagined alpine room with a wide window, a wooden bench, and trails for whichever kind of day arrives." data-place="Dolomites" data-rate="325">
-  <a class="stay-card__photo" href="/places/high-meadow/" aria-label="Read the field guide to High Meadow"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Layered alpine peaks disappearing into a broad sky" loading="lazy"/><span class="stay-card__number">No. 10 <span>—</span> Highlands</span></a>
+  <a class="stay-card__photo" href="/places/high-meadow/" aria-label="Read the field guide to High Meadow"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Layered alpine peaks disappearing into a broad sky" loading="lazy"/><span class="stay-card__number">No. 10 <span>—</span> Highlands</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="high-meadow" aria-label="Save High Meadow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Dolomites · Italy</span><h3><a href="/places/high-meadow/">High Meadow</a></h3><p>An imagined alpine room with a wide window, a wooden bench, and trails for whichever kind of day arrives.</p></div><div class="stay-card__meta"><span>Highlands</span><span>Sample €325 / night</span><a class="card-link" href="/places/high-meadow/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="north-window" data-category="water" data-search="north window northumberland coast · england northumberland united kingdom by water a little room between the dunes and the tide. a bright, imagined coast cottage for sandy walks, changing skies, and tea when the sea breeze follows you home." data-place="Northumberland" data-rate="230">
-  <a class="stay-card__photo" href="/places/north-window/" aria-label="Read the field guide to North Window"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Soft waves folding onto a broad quiet shoreline" loading="lazy"/><span class="stay-card__number">No. 11 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/north-window/" aria-label="Read the field guide to North Window"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Soft waves folding onto a broad quiet shoreline" loading="lazy"/><span class="stay-card__number">No. 11 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="north-window" aria-label="Save North Window" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Northumberland coast · England</span><h3><a href="/places/north-window/">North Window</a></h3><p>A bright, imagined coast cottage for sandy walks, changing skies, and tea when the sea breeze follows you home.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €230 / night</span><a class="card-link" href="/places/north-window/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="rain-market" data-category="green" data-search="rain market george town · penang, malaysia george town malaysia into the green a cool room after a warm, bright day. a leafy courtyard stay in a city made for wandering, eating well, and taking the afternoon at its own pace." data-place="George Town" data-rate="245">
-  <a class="stay-card__photo" href="/places/rain-market/" aria-label="Read the field guide to Rain Market"><img src="https://images.unsplash.com/photo-1770966485184-859d670798d3?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="Ornate white colonial buildings along a George Town street" loading="lazy"/><span class="stay-card__number">No. 12 <span>—</span> Into the green</span></a>
+  <a class="stay-card__photo" href="/places/rain-market/" aria-label="Read the field guide to Rain Market"><img src="https://images.unsplash.com/photo-1770966485184-859d670798d3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Ornate white colonial buildings along a George Town street" loading="lazy"/><span class="stay-card__number">No. 12 <span>—</span> Into the green</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="rain-market" aria-label="Save Rain Market" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">George Town · Penang, Malaysia</span><h3><a href="/places/rain-market/">Rain Market</a></h3><p>A leafy courtyard stay in a city made for wandering, eating well, and taking the afternoon at its own pace.</p></div><div class="stay-card__meta"><span>Into the green</span><span>Sample €245 / night</span><a class="card-link" href="/places/rain-market/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="palm-salt" data-category="water" data-search="palm &amp; salt essaouira · morocco essaouira morocco by water the atlantic breeze moves through every room. a small, imagined riad near the water, made for whitewashed mornings and evenings that drift a little longer." data-place="Essaouira" data-rate="270">
-  <a class="stay-card__photo" href="/places/palm-salt/" aria-label="Read the field guide to Palm &amp; Salt"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A pale shoreline stretching toward the Atlantic horizon" loading="lazy"/><span class="stay-card__number">No. 13 <span>—</span> By water</span></a>
+  <a class="stay-card__photo" href="/places/palm-salt/" aria-label="Read the field guide to Palm &amp; Salt"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A pale shoreline stretching toward the Atlantic horizon" loading="lazy"/><span class="stay-card__number">No. 13 <span>—</span> By water</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="palm-salt" aria-label="Save Palm &amp; Salt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Essaouira · Morocco</span><h3><a href="/places/palm-salt/">Palm &amp; Salt</a></h3><p>A small, imagined riad near the water, made for whitewashed mornings and evenings that drift a little longer.</p></div><div class="stay-card__meta"><span>By water</span><span>Sample €270 / night</span><a class="card-link" href="/places/palm-salt/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="fig-season" data-category="green" data-search="fig season chania · crete, greece chania greece into the green a courtyard and a reason to stay in for lunch. a garden room for warm stone, cool shade, and wandering through the softer hours of the day." data-place="Chania" data-rate="250">
-  <a class="stay-card__photo" href="/places/fig-season/" aria-label="Read the field guide to Fig Season"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A quiet Mediterranean terrace surrounded by green" loading="lazy"/><span class="stay-card__number">No. 14 <span>—</span> Into the green</span></a>
+  <a class="stay-card__photo" href="/places/fig-season/" aria-label="Read the field guide to Fig Season"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A quiet Mediterranean terrace surrounded by green" loading="lazy"/><span class="stay-card__number">No. 14 <span>—</span> Into the green</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="fig-season" aria-label="Save Fig Season" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Chania · Crete, Greece</span><h3><a href="/places/fig-season/">Fig Season</a></h3><p>A garden room for warm stone, cool shade, and wandering through the softer hours of the day.</p></div><div class="stay-card__meta"><span>Into the green</span><span>Sample €250 / night</span><a class="card-link" href="/places/fig-season/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card reveal" data-stay-id="snowline" data-category="offgrid" data-search="snowline hokkaido · japan hokkaido japan off-grid a warm cabin at the edge of the snow. a small timber room for winter windows, soft lamplight, and the simple pleasure of coming in from the cold." data-place="Hokkaido" data-rate="315">
-  <a class="stay-card__photo" href="/places/snowline/" aria-label="Read the field guide to Snowline"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A timber cabin tucked among tall trees" loading="lazy"/><span class="stay-card__number">No. 15 <span>—</span> Off-grid</span></a>
+  <a class="stay-card__photo" href="/places/snowline/" aria-label="Read the field guide to Snowline"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A timber cabin tucked among tall trees" loading="lazy"/><span class="stay-card__number">No. 15 <span>—</span> Off-grid</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="snowline" aria-label="Save Snowline" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Hokkaido · Japan</span><h3><a href="/places/snowline/">Snowline</a></h3><p>A small timber room for winter windows, soft lamplight, and the simple pleasure of coming in from the cold.</p></div><div class="stay-card__meta"><span>Off-grid</span><span>Sample €315 / night</span><a class="card-link" href="/places/snowline/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="stay-card stay-card--wide reveal" data-stay-id="low-water" data-category="offgrid" data-search="low water lake district · england lake district united kingdom off-grid a still lake and a room that feels like a pause. an imagined lakeside cabin for waterside mornings, a short hill path, and an evening beside the window." data-place="Lake District" data-rate="240">
-  <a class="stay-card__photo" href="/places/low-water/" aria-label="Read the field guide to Low Water"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1900&amp;q=86" alt="A still alpine lake surrounded by forested slopes" loading="lazy"/><span class="stay-card__number">No. 16 <span>—</span> Off-grid</span></a>
+  <a class="stay-card__photo" href="/places/low-water/" aria-label="Read the field guide to Low Water"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A still alpine lake surrounded by forested slopes" loading="lazy"/><span class="stay-card__number">No. 16 <span>—</span> Off-grid</span></a>
   <button class="save-button" type="button" data-action="save-toggle" data-stay-id="low-water" aria-label="Save Low Water" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 8.7c0 5.1-8.7 10.2-8.7 10.2S3.3 13.8 3.3 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.7 2.2Z"/></svg></button>
   <div class="stay-card__details"><div><span class="stay-card__place">Lake District · England</span><h3><a href="/places/low-water/">Low Water</a></h3><p>An imagined lakeside cabin for waterside mornings, a short hill path, and an evening beside the window.</p></div><div class="stay-card__meta"><span>Off-grid</span><span>Sample €240 / night</span><a class="card-link" href="/places/low-water/">Explore this place <span aria-hidden="true">↗</span></a></div></div>
 </article></div>
@@ -267,9 +316,14 @@
         <div class="ritual__visual reveal">
           <div class="ritual-card" id="ritual-card" aria-live="polite">
             <span class="ritual-card__top"><span>LENTO / FIELD NOTE</span><span>DAY 01</span></span>
-            <div class="ritual-card__sun" aria-hidden="true"><span></span></div>
+            <div class="ritual-card__scene-wrap" aria-hidden="true">
+              <img class="ritual-card__scene" src="/assets/follow-water-sunset.png" alt="" loading="lazy" decoding="async" />
+            </div>
             <p class="ritual-card__time">A day with no rush</p>
-            <h3 id="ritual-result-title">A little room to arrive.</h3>
+            <div class="ritual-card__title-wrap">
+              <h3 id="ritual-result-title">Follow the water.</h3>
+              <img class="ritual-card__crosshair" src="/assets/follow-water-crosshair.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
             <ol id="ritual-result-list"><li><span>09:30</span> Take breakfast outside, if the light is kind.</li><li><span>12:00</span> Walk until you find a view worth keeping.</li><li><span>17:00</span> Let the evening choose the rest.</li></ol>
             <button class="ritual-card__shuffle" type="button" data-action="shuffle-ritual" aria-label="Create another small plan">Make another <span aria-hidden="true">⟳</span></button>
           </div>
@@ -326,7 +380,7 @@
       <div class="dialog-shell dialog-shell--menu">
         <div class="dialog-top"><a class="brand" href="#top" aria-label="LENTO home"><svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 25.5c4.8-1.3 8.5-2 12-2s7.2.7 12 2M14 29.5c3.3-.9 5.8-1.3 8-1.3s4.7.4 8 1.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" /><circle cx="22" cy="16" r="3.2" fill="currentColor" /></svg><span class="brand__name">LENTO</span></a><button class="close-button" type="button" data-action="close-dialog" aria-label="Close menu">×</button></div>
         <span class="eyebrow">Take your time</span><h2 id="menu-title">A little <em>elsewhere.</em></h2>
-        <nav class="menu-links" aria-label="Expanded navigation"><a href="#stays"><span>01</span>The stays</a><a href="#field-notes"><span>02</span>Field notes</a><a href="#about"><span>03</span>Our point of view</a><a href="#trip-finder"><span>04</span>Find your stay</a></nav>
+        <nav class="menu-links" aria-label="Expanded navigation"><a href="#stays"><span>01</span>The stays</a><a href="#find-your-rhythm"><span>02</span>Find your pace</a><a href="#field-notes"><span>03</span>Field notes</a><a href="#about"><span>04</span>Our point of view</a><a href="#trip-finder"><span>05</span>Find your stay</a></nav>
         <p class="menu-footnote">This is an imagined collection. Follow the feeling, not the map.</p>
       </div>
     </dialog>

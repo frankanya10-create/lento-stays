@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f3efe6" />
-    <meta name="description" content="Sixteen imagined slow stays, each with its own destination guide, landscape photography, gentle itinerary, and sample trip planner." />
+    <meta name="description" content="Find an imagined slow stay that fits your mood, with a three-step place matcher, destination field guides, gentle itineraries, and a sample trip planner." />
     <meta property="og:title" content="LENTO — Stay, unhurried" />
     <meta property="og:description" content="A slower kind of elsewhere. Find a place that lets the day open up." />
     <meta property="og:type" content="website" />
@@ -14,7 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1440&amp;q=76" imagesrcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=720&amp;q=76 720w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1440&amp;q=76 1440w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1920&amp;q=76 1920w" imagesizes="100vw" fetchpriority="high" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="/site-data.js" defer></script>
@@ -43,6 +44,7 @@
 
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="#stays">The stays</a>
+        <a href="#find-your-rhythm">Find your pace</a>
         <a href="#field-notes">Field notes</a>
         <a href="#about">Our point of view</a>
       </nav>
@@ -66,12 +68,12 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__image-wrap">
-          <img class="hero__image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88" alt="A wide, quiet landscape under a changing sky" fetchpriority="high" />
+          <img class="hero__image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=76" srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=720&q=76 720w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1440&q=76 1440w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=76 1920w" sizes="100vw" alt="A wide, quiet landscape under a changing sky" fetchpriority="high" decoding="async" />
           <div class="hero__shade"></div>
         </div>
         <div class="hero__content">
           <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span> Small places. A little more time.</p>
-          <h1 id="hero-title">Somewhere,<br /><em>slower.</em></h1>
+          <h1 id="hero-title"><span class="hero__line"><span class="hero__line-inner">Somewhere,</span></span><span class="hero__line"><span class="hero__line-inner"><em>slower.</em></span></span></h1>
           <p class="hero__intro">A handpicked field guide to places with room to breathe, read, wander, and stay for one more cup of tea.</p>
           <a class="button button--light hero__cta" href="#trip-finder"><span>Find your stay</span><span class="button__seal" aria-hidden="true">＋</span></a>
         </div>
@@ -81,7 +83,12 @@
           <a class="hero__scroll" href="#about">Take the long way <span aria-hidden="true">＋</span></a>
           <span class="hero__count">01 <span>/</span> 16</span>
         </div>
-        <div class="hero__stamp" aria-hidden="true"><span>GO<br />GENTLY</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" /><circle cx="50" cy="50" r="40" /></svg></div>
+        <div class="hero__stamp" aria-hidden="true">
+          <div class="hero__stamp-disc">
+            <img class="hero__stamp-art" src="/assets/go-gently-seal.png" alt="" fetchpriority="low" decoding="async" />
+            <span class="hero__stamp-label">GO<br />GENTLY</span>
+          </div>
+        </div>
       </section>
 
       <section class="trip-finder" id="trip-finder" aria-labelledby="finder-title">
@@ -118,6 +125,48 @@
         <p class="finder-note" id="trip-feedback" aria-live="polite">A small collection of imagined stays. Take a look around.</p>
       </section>
 
+      <section class="slow-loop" id="slow-loop" aria-label="A few reminders from LENTO">
+        <div class="slow-loop__viewport">
+          <div class="slow-loop__track">
+            <div class="slow-loop__group">
+              <span>Go gently</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Follow the feeling</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Take the long way</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Keep the day open</span><i class="slow-loop__dot" aria-hidden="true"></i>
+              <span>Follow the water</span><i class="slow-loop__dot" aria-hidden="true"></i>
+            </div>
+            <div class="slow-loop__group" aria-hidden="true">
+              <span>Go gently</span><i class="slow-loop__dot"></i>
+              <span>Follow the feeling</span><i class="slow-loop__dot"></i>
+              <span>Take the long way</span><i class="slow-loop__dot"></i>
+              <span>Keep the day open</span><i class="slow-loop__dot"></i>
+              <span>Follow the water</span><i class="slow-loop__dot"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="matchmaker section-pad" id="find-your-rhythm" aria-labelledby="matchmaker-title">
+        <div class="matchmaker__intro">
+          <div>
+            <h2 id="matchmaker-title">Choose the feeling.<br /><em>Find the place.</em></h2>
+            <p>Tell us what you have been longing for. We’ll look across coast, grove, highland, and open country, then pair the landscape with a gentle first-day rhythm.</p>
+          </div>
+          <div class="matchmaker__seal" aria-hidden="true">
+            <img class="matchmaker__seal-art" src="/assets/follow-feeling-compass.png" alt="" loading="lazy" decoding="async" />
+            <span>Follow<br />the feeling</span>
+          </div>
+        </div>
+        <div class="matchmaker__panel">
+          <div id="match-finder-root">
+            <div class="match-finder__fallback">
+              <p>Your small compass is ready.</p>
+              <a href="#stays">Browse all sixteen imagined stays <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="manifesto section-pad" id="about" aria-labelledby="manifesto-title">
         <div class="manifesto__aside reveal">
           <span class="section-index">A note from LENTO <span>01 / 03</span></span>
@@ -127,7 +176,7 @@
           <p class="eyebrow">For the unplanned hour</p>
           <h2 id="manifesto-title">The best part of going away is the <em>room it leaves.</em></h2>
           <div class="manifesto__bottom">
-            <p>Room for the path with no sign. The late breakfast. A book you brought for the journey and finally opened on day three.</p>
+            <p>Room for the path with no sign. The late breakfast. A book you brought for the journey and finally opened on day three. LENTO is an imagined collection of stays and first-day ideas: a way to choose the feeling before you choose the plan.</p>
             <a class="text-link" href="#stays"><span>Meet the collection</span><span class="text-link__mark" aria-hidden="true">＋</span></a>
           </div>
         </div>
@@ -135,7 +184,7 @@
 
       <section class="interlude" aria-label="A slower point of view">
         <div class="interlude__image-wrap">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85" alt="A distant ridgeline fading into a broad mountain sky" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=78" alt="A distant ridgeline fading into a broad mountain sky" loading="lazy" decoding="async" />
           <div class="interlude__veil"></div>
         </div>
         <div class="interlude__text reveal">
@@ -152,7 +201,7 @@
             <span class="eyebrow">Sixteen slower corners</span>
             <h2 id="stays-title">Places with <em>presence.</em></h2>
           </div>
-          <p class="section-head__copy">Sixteen imagined stays across coast, forest, island, and highland landscapes. Each place has its own illustrated guide, small itinerary, and sample plan.</p>
+          <p class="section-head__copy">Sixteen imagined stays across coast, forest, island, and highland landscapes. Each guide pairs a place to pause with a few local starting points and a sample day at your own pace. Begin with the view you miss; leave the rest open.</p>
         </div>
 
         <div class="stay-controls reveal">
@@ -188,9 +237,14 @@
         <div class="ritual__visual reveal">
           <div class="ritual-card" id="ritual-card" aria-live="polite">
             <span class="ritual-card__top"><span>LENTO / FIELD NOTE</span><span>DAY 01</span></span>
-            <div class="ritual-card__sun" aria-hidden="true"><span></span></div>
+            <div class="ritual-card__scene-wrap" aria-hidden="true">
+              <img class="ritual-card__scene" src="/assets/follow-water-sunset.png" alt="" loading="lazy" decoding="async" />
+            </div>
             <p class="ritual-card__time">A day with no rush</p>
-            <h3 id="ritual-result-title">A little room to arrive.</h3>
+            <div class="ritual-card__title-wrap">
+              <h3 id="ritual-result-title">Follow the water.</h3>
+              <img class="ritual-card__crosshair" src="/assets/follow-water-crosshair.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
             <ol id="ritual-result-list"><li><span>09:30</span> Take breakfast outside, if the light is kind.</li><li><span>12:00</span> Walk until you find a view worth keeping.</li><li><span>17:00</span> Let the evening choose the rest.</li></ol>
             <button class="ritual-card__shuffle" type="button" data-action="shuffle-ritual" aria-label="Create another small plan">Make another <span aria-hidden="true">⟳</span></button>
           </div>
@@ -247,7 +301,7 @@
       <div class="dialog-shell dialog-shell--menu">
         <div class="dialog-top"><a class="brand" href="#top" aria-label="LENTO home"><svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 25.5c4.8-1.3 8.5-2 12-2s7.2.7 12 2M14 29.5c3.3-.9 5.8-1.3 8-1.3s4.7.4 8 1.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" /><circle cx="22" cy="16" r="3.2" fill="currentColor" /></svg><span class="brand__name">LENTO</span></a><button class="close-button" type="button" data-action="close-dialog" aria-label="Close menu">×</button></div>
         <span class="eyebrow">Take your time</span><h2 id="menu-title">A little <em>elsewhere.</em></h2>
-        <nav class="menu-links" aria-label="Expanded navigation"><a href="#stays"><span>01</span>The stays</a><a href="#field-notes"><span>02</span>Field notes</a><a href="#about"><span>03</span>Our point of view</a><a href="#trip-finder"><span>04</span>Find your stay</a></nav>
+        <nav class="menu-links" aria-label="Expanded navigation"><a href="#stays"><span>01</span>The stays</a><a href="#find-your-rhythm"><span>02</span>Find your pace</a><a href="#field-notes"><span>03</span>Field notes</a><a href="#about"><span>04</span>Our point of view</a><a href="#trip-finder"><span>05</span>Find your stay</a></nav>
         <p class="menu-footnote">This is an imagined collection. Follow the feeling, not the map.</p>
       </div>
     </dialog>

@@ -1,3 +1,7 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add("has-js");
 
 const place = window.LENTO_PLACE;
@@ -11,6 +15,41 @@ let plan = null;
 let photoIndex = 0;
 let toastTimer = 0;
 let frame = 0;
+
+function showDialog(dialog) {
+  if (!dialog || dialog.open) return;
+  dialog.showModal();
+  const shell = dialog.querySelector(".dialog-shell");
+  if (shell && !reducedMotion.matches) {
+    gsap.fromTo(shell,
+      { autoAlpha: 0, y: 16, scale: 0.985 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out", clearProps: "opacity,visibility,transform" }
+    );
+  }
+}
+
+function initPlaceMotion() {
+  if (reducedMotion.matches) return;
+  const image = $(".place-hero__image");
+  const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+  if (image) {
+    intro.fromTo(image,
+      { scale: 1.065, clipPath: "inset(6% 3% 6% 3%)" },
+      { scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut" },
+      0
+    );
+    gsap.fromTo(image, { yPercent: -2 }, {
+      yPercent: 2,
+      ease: "none",
+      scrollTrigger: { trigger: ".place-hero", start: "top top", end: "bottom top", scrub: true }
+    });
+  }
+  intro.fromTo(".place-hero__location, .place-hero h1, .place-hero__tagline, .place-hero__scroll",
+    { autoAlpha: 0, y: 16 },
+    { autoAlpha: 1, y: 0, duration: 0.62, stagger: 0.11, clearProps: "all" },
+    0.28
+  );
+}
 
 function readSaved() {
   try {
@@ -75,7 +114,7 @@ function openSaved() {
     list.append(row);
   });
   empty.hidden = entries.length > 0;
-  if (!dialog.open) dialog.showModal();
+  showDialog(dialog);
 }
 
 function refreshPhoto() {
@@ -88,7 +127,14 @@ function refreshPhoto() {
 function openPhoto(index) {
   photoIndex = (index + place.gallery.length) % place.gallery.length;
   refreshPhoto();
-  if (!$("#photo-dialog").open) $("#photo-dialog").showModal();
+  showDialog($("#photo-dialog"));
+  const image = $("#photo-dialog-image");
+  if (!reducedMotion.matches) {
+    gsap.fromTo(image,
+      { autoAlpha: 0, scale: 1.025 },
+      { autoAlpha: 1, scale: 1, duration: 0.32, ease: "power3.out", clearProps: "opacity,visibility,transform" }
+    );
+  }
 }
 
 function closePhoto() {
@@ -134,6 +180,12 @@ $("#place-plan-form").addEventListener("submit", event => {
   $("#place-plan-total").textContent = `€${plan.total.toLocaleString()}`;
   $("#place-plan-result").hidden = false;
   $("#save-place-plan").disabled = false;
+  if (!reducedMotion.matches) {
+    gsap.fromTo("#place-plan-result",
+      { autoAlpha: 0, y: 14 },
+      { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out", clearProps: "opacity,visibility,transform" }
+    );
+  }
   $("#place-plan-feedback").textContent = "Your sample plan is ready. Nothing is reserved or charged.";
 });
 
@@ -233,3 +285,4 @@ window.addEventListener("scroll", () => {
   if (!frame) frame = requestAnimationFrame(updateProgress);
 }, { passive:true });
 updateProgress();
+initPlaceMotion();

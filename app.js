@@ -1,3 +1,7 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add("has-js");
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -76,10 +80,193 @@ let currentNote = null;
 let toastTimer = 0;
 let scrollFrame = 0;
 
+function initHomeMotion() {
+  if (reducedMotion.matches) return;
+  const hero = $(".hero");
+  const heroImage = $(".hero__image");
+  const heroImageWrap = $(".hero__image-wrap");
+  if (!hero || !heroImage || !heroImageWrap) return;
+  const opening = gsap.timeline({ defaults: { ease: "power3.out" } });
+  opening.fromTo(heroImage,
+    { scale: 1.06, clipPath: "inset(3% 2% 3% 2%)" },
+    { scale: 1.025, clipPath: "inset(0% 0% 0% 0%)", duration: 0.78, ease: "power3.inOut" },
+    0
+  );
+  opening.fromTo(".hero__line-inner",
+    { yPercent: 116 },
+    { yPercent: 0, duration: 0.62, stagger: 0.08, clearProps: "transform" },
+    0.06
+  );
+  opening.fromTo(".hero__eyebrow",
+    { autoAlpha: 0, y: 10 },
+    { autoAlpha: 1, y: 0, duration: 0.36, clearProps: "all" },
+    0.12
+  );
+  opening.fromTo(".hero__intro", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.36, clearProps: "all" }, 0.3);
+  opening.fromTo(".hero__bottomline",
+    { autoAlpha: 0 },
+    { autoAlpha: 1, duration: 0.36, clearProps: "all" },
+    0.34
+  );
+  opening.fromTo(".hero__stamp-disc",
+    { autoAlpha: 0, scale: 0.9, rotation: 4 },
+    { autoAlpha: 1, scale: 1, rotation: 13, duration: 0.52, ease: "power3.out", clearProps: "opacity,visibility,transform" },
+    0.24
+  );
+
+  const heroDepth = gsap.matchMedia();
+  heroDepth.add("(min-width: 761px)", () => {
+    const scrollScene = gsap.timeline({
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 1.1 }
+    });
+    scrollScene
+      .to(heroImageWrap, { yPercent: 5, scale: 1.025, rotation: -0.2, ease: "none" }, 0)
+      .to(".hero__wordmark", { yPercent: 22, rotation: -0.35, ease: "none" }, 0)
+      .to(".hero__content", { y: -38, autoAlpha: 0.34, ease: "none" }, 0)
+      .to(".hero__stamp", { yPercent: 36, xPercent: 14, rotation: 1.4, ease: "none" }, 0);
+  });
+  heroDepth.add("(max-width: 760px)", () => {
+    const scrollScene = gsap.timeline({
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 1.1 }
+    });
+    scrollScene
+      .to(heroImageWrap, { yPercent: 3, scale: 1.015, ease: "none" }, 0)
+      .to(".hero__wordmark", { yPercent: 14, rotation: -0.2, ease: "none" }, 0)
+      .to(".hero__content", { y: -21, autoAlpha: 0.42, ease: "none" }, 0)
+      .to(".hero__stamp", { yPercent: 20, xPercent: 7, rotation: 0.7, ease: "none" }, 0);
+  });
+
+  heroDepth.add("(hover: hover) and (pointer: fine)", () => {
+    const depthLayers = [
+      { element: heroImageWrap, amount: 4 },
+      { element: $(".hero__wordmark"), amount: 9 },
+      { element: $(".hero__content"), amount: 5 },
+      { element: $(".hero__stamp"), amount: 15 }
+    ].filter(layer => layer.element);
+    const quickLayers = depthLayers.map(({ element, amount }) => ({
+      x: gsap.quickTo(element, "--depth-x", { duration: 0.8, ease: "power2.out" }),
+      y: gsap.quickTo(element, "--depth-y", { duration: 0.8, ease: "power2.out" }),
+      amount
+    }));
+    const moveCamera = event => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      quickLayers.forEach(layer => {
+        layer.x(`${-x * layer.amount * 2}px`);
+        layer.y(`${-y * layer.amount * 2}px`);
+      });
+    };
+    const resetCamera = () => quickLayers.forEach(layer => {
+      layer.x("0px");
+      layer.y("0px");
+    });
+    hero.addEventListener("pointermove", moveCamera, { passive: true });
+    hero.addEventListener("pointerleave", resetCamera, { passive: true });
+    return () => {
+      hero.removeEventListener("pointermove", moveCamera);
+      hero.removeEventListener("pointerleave", resetCamera);
+    };
+  });
+
+  const interludeImage = $(".interlude__image-wrap img");
+  if (interludeImage) {
+    gsap.fromTo(interludeImage, { yPercent: -5, scale: 1.025 }, {
+      yPercent: 5,
+      scale: 1.075,
+      ease: "none",
+      scrollTrigger: { trigger: ".interlude", start: "top bottom", end: "bottom top", scrub: 0.9 }
+    });
+  }
+
+  gsap.utils.toArray(".stay-card__photo img").forEach(image => {
+    const isWide = image.closest(".stay-card--wide");
+    const drift = isWide ? 4.5 : 2.8;
+    const scale = isWide ? 1.045 : 1.03;
+    gsap.fromTo(image, { translate: `0 ${-drift}%`, scale: isWide ? 1.015 : 1.01 }, {
+      translate: `0 ${drift}%`,
+      scale,
+      ease: "none",
+      scrollTrigger: { trigger: image.closest(".stay-card"), start: "top bottom", end: "bottom top", scrub: 0.8 }
+    });
+  });
+
+  const compass = $(".matchmaker__seal-art");
+  if (compass) {
+    gsap.fromTo(compass, { rotation: -5 }, {
+      rotation: 5,
+      ease: "none",
+      scrollTrigger: { trigger: ".matchmaker", start: "top bottom", end: "bottom top", scrub: 1 }
+    });
+  }
+
+  const waterScene = $(".ritual-card__scene");
+  if (waterScene) {
+    gsap.fromTo(waterScene, { yPercent: 8 }, {
+      yPercent: -8,
+      ease: "none",
+      scrollTrigger: { trigger: ".ritual", start: "top bottom", end: "bottom top", scrub: 1 }
+    });
+  }
+
+  const crosshair = $(".ritual-card__crosshair");
+  if (crosshair) {
+    gsap.fromTo(crosshair, { rotation: -4 }, {
+      rotation: 4,
+      ease: "none",
+      scrollTrigger: { trigger: ".ritual", start: "top bottom", end: "bottom top", scrub: 1.1 }
+    });
+  }
+}
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>\"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
   })[character]);
+}
+
+function initSlowLoop() {
+  const loop = $("#slow-loop");
+  if (!loop || reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  let isOnScreen = false;
+  const syncPlayback = () => loop.classList.toggle("is-in-view", isOnScreen && !document.hidden);
+  const observer = new IntersectionObserver(entries => {
+    isOnScreen = entries.some(entry => entry.isIntersecting);
+    syncPlayback();
+  });
+  observer.observe(loop);
+  document.addEventListener("visibilitychange", syncPlayback);
+}
+
+function initDeferredMatchFinder() {
+  const root = $("#match-finder-root");
+  if (!root) return;
+  const load = () => {
+    if (root.dataset.loading || root.dataset.loaded) return;
+    root.dataset.loading = "true";
+    const script = document.createElement("script");
+    script.src = "/match-finder.js";
+    script.async = true;
+    script.onload = () => { root.dataset.loaded = "true"; };
+    script.onerror = () => {
+      delete root.dataset.loading;
+      script.remove();
+    };
+    document.head.append(script);
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: "250px 0px" });
+    observer.observe(root);
+  } else if (document.readyState === "complete") {
+    window.setTimeout(load, 250);
+  } else {
+    window.addEventListener("load", load, { once: true });
+  }
 }
 
 function renderStays() {
@@ -178,7 +365,16 @@ function toast(message) {
 function openDialog(id) {
   const dialog = document.getElementById(id);
   if (!dialog) return;
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    dialog.showModal();
+    const shell = dialog.querySelector(".dialog-shell");
+    if (shell && !reducedMotion.matches) {
+      gsap.fromTo(shell,
+        { autoAlpha: 0, y: 16, scale: 0.985 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out", clearProps: "opacity,visibility,transform" }
+      );
+    }
+  }
 }
 
 function closeDialog(dialog) {
@@ -196,6 +392,15 @@ function toggleSaved(id) {
     toast(`${stay.title} tucked into your pocket map.`);
   }
   persistSaved();
+}
+
+function animateSaved(target) {
+  if (!target || reducedMotion.matches) return;
+  const heart = target.querySelector("svg") || target;
+  gsap.fromTo(heart,
+    { scale: 0.76, rotation: -10 },
+    { scale: 1, rotation: 0, duration: 0.42, ease: "power3.out", clearProps: "transform" }
+  );
 }
 
 function makeImage(src, alt) {
@@ -241,23 +446,37 @@ function setActiveFilter(value) {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  filterStays();
+  filterStays(true);
 }
 
-function filterStays() {
+function filterStays(animateNewCards = false) {
   const query = ($("#stay-search")?.value || "").trim().toLowerCase();
   const place = $("#trip-place")?.value || "all";
   let visible = 0;
   $$(".stay-card").forEach(card => {
+    const wasHidden = card.hidden;
     const categoryMatch = activeFilter === "all" || card.dataset.category === activeFilter;
     const placeMatch = place === "all" || card.dataset.place === place;
     const queryMatch = !query || card.dataset.search.includes(query);
     const show = categoryMatch && placeMatch && queryMatch;
     card.hidden = !show;
-    if (show) visible++;
+    if (show) {
+      visible++;
+      card.classList.add("is-visible");
+      if (animateNewCards && wasHidden && !reducedMotion.matches) {
+        gsap.killTweensOf(card);
+        gsap.fromTo(card,
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.52, delay: Math.min(visible - 1, 9) * 0.035, ease: "power3.out", clearProps: "opacity,visibility,transform" }
+        );
+      }
+    } else {
+      gsap.killTweensOf(card);
+    }
   });
   $("#stay-empty").hidden = visible > 0;
   $("#stay-result-count").textContent = visible === 1 ? "One imagined place" : `${visible} imagined places`;
+  if (!reducedMotion.matches) requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
 function showPlan(stay = currentStay) {
@@ -389,10 +608,6 @@ function updateScroll() {
   const progress = max > 0 ? window.scrollY / max : 0;
   $("#reading-progress-fill").style.transform = `scaleX(${progress})`;
   $(".site-header").classList.toggle("is-scrolled", window.scrollY > 70);
-  if (!reducedMotion.matches && window.scrollY < window.innerHeight) {
-    const image = $(".hero__image");
-    image.style.transform = `scale(1.04) translate3d(0, ${Math.min(window.scrollY * .035, 32)}px, 0)`;
-  }
 }
 
 function onScroll() {
@@ -413,7 +628,7 @@ function handleAction(action, target) {
       try { localStorage.setItem("lento.theme.v1", night ? "night" : "day"); } catch { /* Theme remains available for this visit. */ }
       break;
     }
-    case "save-toggle": toggleSaved(id); if (target.closest("dialog")?.id === "saved-dialog") openSaved(); break;
+    case "save-toggle": toggleSaved(id); animateSaved(target); if (target.closest("dialog")?.id === "saved-dialog") openSaved(); break;
     case "open-stay": openStay(id); break;
     case "save-current-stay": if (currentStay) { toggleSaved(currentStay.id); openStay(currentStay.id); } break;
     case "plan-current-stay": showPlan(currentStay); break;
@@ -477,7 +692,7 @@ $("#trip-arrival").addEventListener("change", () => {
 });
 
 $("#trip-place").addEventListener("change", () => {
-  filterStays();
+  filterStays(true);
   const selected = $("#trip-place").selectedOptions[0].textContent;
   $("#trip-feedback").textContent = selected === "Somewhere open" ? "A small collection of imagined stays. Take a look around." : `The map is listening for ${selected.toLowerCase()}.`;
 });
@@ -505,6 +720,9 @@ ensureDates();
 updateSavedCount();
 updateSaveButtons();
 createRitual("water");
+initHomeMotion();
+initSlowLoop();
+initDeferredMatchFinder();
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {

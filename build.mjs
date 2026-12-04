@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, "dist");
@@ -51,6 +52,21 @@ const getGallery = (stay, index) => {
 fs.mkdirSync(dist, { recursive:true });
 const sharedFiles = ["index.html", "styles.css", "app.js", "place-page.js", "stays.json", "build.mjs"];
 for (const file of sharedFiles) fs.copyFileSync(path.join(root, file), path.join(dist, file));
+fs.cpSync(path.join(root, "assets"), path.join(dist, "assets"), { recursive:true });
+await build({
+  entryPoints: [
+    path.join(root, "app.js"),
+    path.join(root, "place-page.js"),
+    path.join(root, "match-finder.jsx")
+  ],
+  outdir: dist,
+  bundle: true,
+  format: "iife",
+  target: ["es2020"],
+  jsx: "automatic",
+  minify: true,
+  legalComments: "none"
+});
 fs.writeFileSync(path.join(root, "site-data.js"), `window.LENTO_STAYS = ${JSON.stringify(stays).replace(/</g, "\\u003c")};\n`, "utf8");
 fs.copyFileSync(path.join(root, "site-data.js"), path.join(dist, "site-data.js"));
 fs.writeFileSync(path.join(dist, "favicon.svg"), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="#f3efe6" stroke-width="1.4"/><path d="M10 25.5c4.8-1.3 8.5-2 12-2s7.2.7 12 2M14 29.5c3.3-.9 5.8-1.3 8-1.3s4.7.4 8 1.3" fill="none" stroke="#f3efe6" stroke-linecap="round" stroke-width="1.4"/><circle cx="22" cy="16" r="3.2" fill="#db9b80"/></svg>', "utf8");
@@ -205,7 +221,7 @@ const pages = stays.map((stay, index) => {
 
   <footer class="site-footer place-footer"><div class="footer-main"><div class="footer-brand"><a class="brand brand--footer" href="/#top" aria-label="LENTO home">${logo}<span class="brand__name">LENTO</span></a><p>Stay, unhurried.<br/>A little room to arrive.</p></div><div class="footer-links"><span class="eyebrow">Keep wandering</span><a href="/#stays">All places</a><a href="/#field-notes">Field notes</a><a href="/#trip-finder">Plan a slower stay</a></div><div class="footer-links"><span class="eyebrow">Your place</span><button type="button" data-action="share-place">Share this guide</button><a href="/#about">Our point of view</a></div></div><div class="footer-bottom"><span>© LENTO concept</span><span>Imagined stays, rates, and itineraries. No bookings are taken.</span><a href="#top">Back to the beginning <span aria-hidden="true">↑</span></a></div></footer>
 
-  <dialog class="photo-dialog" id="photo-dialog" aria-label="Place photograph"><button type="button" class="photo-dialog__close" data-action="close-photo" aria-label="Close photograph">×</button><button type="button" class="photo-dialog__arrow photo-dialog__arrow--prev" data-action="previous-photo" aria-label="Previous photograph">←</button><figure><img id="photo-dialog-image" src="${gallery[0].url}" alt="${gallery[0].alt}" /><figcaption id="photo-dialog-caption"></figcaption></figure><button type="button" class="photo-dialog__arrow photo-dialog__arrow--next" data-action="next-photo" aria-label="Next photograph">→</button></dialog>
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="Place photograph"><button type="button" class="photo-dialog__close" data-action="close-photo" aria-label="Close photograph">×</button><button type="button" class="photo-dialog__arrow photo-dialog__arrow--prev" data-action="previous-photo" aria-label="Previous photograph">←</button><figure><img id="photo-dialog-image" src="${gallery[0].src}" alt="${gallery[0].alt}" /><figcaption id="photo-dialog-caption"></figcaption></figure><button type="button" class="photo-dialog__arrow photo-dialog__arrow--next" data-action="next-photo" aria-label="Next photograph">→</button></dialog>
   <dialog class="site-dialog" id="page-saved-dialog" aria-labelledby="page-saved-title"><div class="dialog-shell dialog-shell--saved"><div class="dialog-top"><span class="eyebrow">Your pocket map</span><button class="close-button" type="button" data-action="close-page-dialog" aria-label="Close saved places">×</button></div><h2 id="page-saved-title">Places to <em>keep.</em></h2><p class="dialog-intro">Your saved places stay in this browser.</p><div id="page-saved-list" class="saved-list"></div><p id="page-saved-empty" class="empty-state">Nothing tucked away yet. Tap a little heart on a place to keep it.</p><a class="button button--dark saved-browse" href="/#stays"><span>Back to the collection</span><span class="button__seal" aria-hidden="true">＋</span></a></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>window.LENTO_PLACE = ${JSON.stringify({ ...stay, gallery }).replace(/</g, "\\u003c")};</script>
